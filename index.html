@@ -243,34 +243,14 @@
   .rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:.9rem;color:var(--ink-2)}
   .rate input{width:80px;font:700 .95rem Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:4px}
 
-  /* Väder */
-  .wx{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .wx .day{background:#fff;padding:16px 12px;text-align:center}
-  .wx .d{font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .wx .i{font-size:1.6rem;margin:6px 0 2px}
-  .wx .c{font-size:.75rem;color:var(--muted)}
-  .wx .t{font-size:1.25rem;font-weight:800;margin:4px 0}
-  .wx .s{font-size:.75rem;color:var(--ink-2)}
-  .wx-status{font-size:.8rem;color:var(--muted);margin-top:10px}
-
-  /* Packlista */
-  .check label{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer;font-size:.94rem}
-  .check label:last-child{border-bottom:0}
-  .check input{margin-top:4px;accent-color:var(--accent);width:16px;height:16px;flex:none}
-  .check input:checked + span{text-decoration:line-through;color:#a0a7b1}
-  .progress-row{display:flex;align-items:center;gap:14px;margin-bottom:26px}
-  .progress{flex:1;height:8px;background:var(--line);border-radius:99px;overflow:hidden}
-  .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
-  .progress-row b{font-size:.85rem;min-width:70px;text-align:right}
-
-  /* Betyg */
-  .rating td{vertical-align:middle}
-  .bar{display:flex;align-items:center;gap:8px;min-width:120px}
-  .bar i{display:block;height:8px;border-radius:99px;background:var(--line);flex:1;position:relative;overflow:hidden}
-  .bar i::before{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--accent);border-radius:99px}
-  .bar b{font-size:.9rem;min-width:28px;text-align:right}
-  .rating tr.win{background:#fcf4f9}
-  .rating tr.win td:first-child::after{content:"Vårt val";margin-left:8px;font-size:.62rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;background:var(--accent);color:#fff;padding:2px 6px;border-radius:3px;vertical-align:2px}
+  /* Väder: klimat maj/september */
+  .clim{border-top:4px solid var(--c)}
+  .clim .cat{color:var(--c)}
+  .clim-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:6px 0 16px}
+  .clim-grid div{background:#fff;padding:12px 14px}
+  .clim-grid b{display:block;font-size:1.45rem;font-weight:900;line-height:1.1}
+  .clim-grid span{display:block;font-size:.66rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .clim-grid em{display:block;font-style:normal;font-size:.78rem;color:var(--ink-2);margin-top:2px}
 
   /* Footer */
   footer{background:var(--ink);color:#b8bfc9;padding:60px 0 30px;font-size:.9rem}
@@ -319,8 +299,6 @@
         <li><a href="#resa">Resa</a></li>
         <li><a href="#budget">Budget</a></li>
         <li><a href="#vader">Väder</a></li>
-        <li><a href="#packlista">Packlista</a></li>
-        <li><a href="#varfor">Varför här?</a></li>
       </ul>
     </nav>
   </div>
@@ -580,14 +558,29 @@
 <!-- ================= VÄDER ================= -->
 <section class="block alt" id="vader">
   <div class="wrap">
-    <div class="sec-head"><div><span class="label">West Highlands · kolla varje kväll</span><h2>Väder &amp; knott</h2></div><a class="more" href="https://www.mwis.org.uk/forecasts/scottish/west-highlands" target="_blank" rel="noopener">MWIS West Highlands »</a></div>
-    <h3 class="sub-h" style="margin-top:0">7-dygnsprognos – Kingshouse / Rannoch Moor</h3>
-    <div class="wx" id="wx"></div>
-    <div class="wx-status" id="wxStatus">Hämtar prognos…</div>
+    <div class="sec-head"><div><span class="label">Typiskt för maj och september</span><h2>Väder &amp; knott</h2></div><a class="more" href="https://www.mwis.org.uk/forecasts/scottish/west-highlands" target="_blank" rel="noopener">MWIS West Highlands »</a></div>
+    <p class="lead">Så brukar vädret vara på Rannoch Moor (Kingshouse, ca 250 m ö.h.) i de två månader vi väljer mellan. Det är snittvärden för 30 år, 1995–2024. Räkna med regn och vind oavsett månad: "fyra årstider på en dag" är ingen klyscha här.</p>
+    <div class="grid g2">
+      <article class="card clim" style="--c:#0f8a5f">
+        <span class="cat">Maj · vår på heden</span>
+        <h3>Ljust, svalt och ofta lite torrare</h3>
+        <div class="clim-grid"><div><span>Dag</span><b>12,5 °C</b><em>varm dag: 18 °C</em></div><div><span>Natt</span><b>5,5 °C</b><em>kall natt: 1,5 °C</em></div><div><span>Nederbörd</span><b>120 mm</b><em>på hela månaden</em></div><div><span>Regndagar</span><b>18 av 31</b><em>3–4 med ≥ 10 mm</em></div><div><span>Vind</span><b>4,5 m/s</b><em>byar ca 12 m/s</em></div><div><span>Kuling i byarna</span><b>1–2 dagar</b><em>byar ≥ 20 m/s</em></div><div><span>Dagsljus</span><b>16,5 h</b><em>sol 04:00–20:30</em></div><div><span>Knott</span><b>Lite</b><em>kommer i slutet av maj</em></div></div>
+        <p>Månadens styrka är ljuset: det går att springa från tidig morgon till sen kväll. Morgnarna kan vara kalla, så ta med mössa och handskar. Snö ligger ofta kvar på topparna runt Glen Coe, men inte på leden.</p>
+        <div class="meta"><span class="pill green">Långa dagar</span><span class="pill green">Färre knott</span><span class="pill yellow">Kalla morgnar</span></div>
+      </article>
+      <article class="card clim" style="--c:#c27c0e">
+        <span class="cat">September · höst på heden</span>
+        <h3>Varmare, blötare och blåsigare</h3>
+        <div class="clim-grid"><div><span>Dag</span><b>14 °C</b><em>varm dag: 17 °C</em></div><div><span>Natt</span><b>8,5 °C</b><em>kall natt: 5 °C</em></div><div><span>Nederbörd</span><b>145 mm</b><em>på hela månaden</em></div><div><span>Regndagar</span><b>17 av 30</b><em>ca 5 med ≥ 10 mm</em></div><div><span>Vind</span><b>4,7 m/s</b><em>byar ca 13 m/s</em></div><div><span>Kuling i byarna</span><b>ca 3 dagar</b><em>byar ≥ 20 m/s</em></div><div><span>Dagsljus</span><b>12,8 h</b><em>sol 05:50–18:35</em></div><div><span>Knott</span><b>En del</b><em>avtar mot slutet av månaden</em></div></div>
+        <p>Det är varmare än i maj, särskilt på natten, men regnet kommer oftare i kraftiga skurar och de första höststormarna kan dra in. I gengäld blir heden brun, röd och guld, och det är färre vandrare på leden.</p>
+        <div class="meta"><span class="pill green">Mildare nätter</span><span class="pill green">Höstfärger</span><span class="pill yellow">Mer regn &amp; storm</span></div>
+      </article>
+    </div>
+    <p class="fine">Källa: Open-Meteo historiska väderdata (ERA5-återanalys) för Kingshouse, 1995–2024. "Dag" och "Natt" är snittet av dygnets högsta och lägsta temperatur. "Varm dag" och "kall natt" är de varmaste respektive kallaste 10 % av dagarna. Vinden är dygnets högsta medelvind 10 m över marken. Modellen jämnar ut terrängen, så på öppna krön och pass blåser det oftast mer, och i Glen Coe regnar det mer än siffrorna visar. Soluppgång och solnedgång gäller den 15:e i månaden, brittisk sommartid.</p>
 
-    <div class="grid g3" style="margin-top:30px">
+    <div class="grid g2" style="margin-top:30px">
       <article class="card">
-        <span class="cat">Bergsväder</span>
+        <span class="cat">Närmare resan · bergsväder</span>
         <h3>Prognoser för fjällen</h3>
         <p>MWIS och Met Office gör prognoser just för bergen, med vind på topparna, molnbas och "how wet". Det är bättre än vanliga ortsprognoser när ni ska över Rannoch Moor eller Lairigmor.</p>
         <div class="more-links">
@@ -601,51 +594,6 @@
         <h3>Knottprognos</h3>
         <p>De skotska knotten (<em>midges</em>) är värst juni–augusti, vid vindstilla, skymning och fukt. Det är ett skäl att välja maj eller september. Ta med myggnät till huvudet och Smidge, för vanligt myggmedel biter dåligt på dem.</p>
         <div class="more-links"><a href="https://www.smidgeup.com/midge-forecast/" target="_blank" rel="noopener">Smidge midge forecast</a></div>
-      </article>
-      <article class="card">
-        <span class="cat">Säsong</span>
-        <h3>Maj eller september</h3>
-        <p>Maj ger långa ljusa kvällar och ofta det stabilaste vädret. September har höstfärger på heden och mindre folk. Räkna med 8–16 °C, vind och skurar oavsett månad, för "fyra årstider på en dag" är ingen klyscha här.</p>
-        <div class="meta" style="margin-top:12px"><span class="pill green">Maj</span><span class="pill">Juni</span><span class="pill yellow">Jul–aug: knott</span><span class="pill green">Sep</span></div>
-      </article>
-    </div>
-  </div>
-</section>
-
-<div class="photo-break"><p>Packa för regn. Hoppas på sol.</p></div>
-
-<!-- ================= PACKLISTA ================= -->
-<section class="block" id="packlista">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="label">Bocka av – sparas i webbläsaren</span><h2>Packlista</h2></div><button type="button" class="btn ghost small" id="packReset">Nollställ</button></div>
-    <div class="progress-row"><div class="progress"><i id="packBar"></i></div><b id="packTxt">0 / 0</b></div>
-    <div class="grid g3 check" id="packGrid"></div>
-  </div>
-</section>
-
-<div class="photo-break"><p>Varför just här?</p></div>
-
-<!-- ================= VARFÖR HÄR ================= -->
-<section class="block alt" id="varfor">
-  <div class="wrap">
-    <div class="sec-head"><div><span class="label">Beslutsunderlaget</span><h2>Varför Skottland?</h2></div></div>
-    <p class="lead">Vi jämförde fyra nordatlantiska löparäventyr på tre upplägg och på hur vacker och dramatisk naturen är (1–10). Skottland var det enda alternativet som fick toppbetyg på alla upplägg. Det passar bäst för "lätt packning, boende och mat längs vägen".</p>
-    <div class="tablewrap">
-      <table class="rating">
-        <thead><tr><th>Destination</th><th>Dramatisk natur</th><th>Lätt packning, boende längs vägen</th><th>1–2 baser + dagsturer</th><th>Tält &amp; förflyttning</th></tr></thead>
-        <tbody id="ratingBody"></tbody>
-      </table>
-    </div>
-    <div class="grid g2" style="margin-top:28px">
-      <article class="card">
-        <span class="cat">Röra sig fritt</span>
-        <h3>Allemansrätt på skotska</h3>
-        <p>Skottland har den starkaste rätten att röra sig i naturen (<em>Scottish Outdoor Access Code</em>) och ligger närmast den svenska allemansrätten. Island har striktare naturskydd, så där tältar man på anvisade platser. Irland har mest privat mark. På Shetland är det vinden och de branta klippkanterna som sätter gränserna.</p>
-      </article>
-      <article class="card">
-        <span class="cat">Underlaget</span>
-        <h3>Grus, sten, myr</h3>
-        <p>Den norra delen av West Highland Way går mest på gamla militärvägar av grus och sten, och de går lätt att springa. Myr och lera äter energi, och de steniga partierna efter Devil's Staircase och i Lairigmor kräver bra grepp och pigga fotleder.</p>
       </article>
     </div>
   </div>
@@ -666,7 +614,7 @@
       </div>
       <div>
         <h4>Planering</h4>
-        <ul><li><a href="#resa">Resa</a></li><li><a href="#budget">Budget</a></li><li><a href="#packlista">Packlista</a></li></ul>
+        <ul><li><a href="#resa">Resa</a></li><li><a href="#budget">Budget</a></li></ul>
       </div>
       <div>
         <h4>Väder</h4>
@@ -746,13 +694,6 @@ const POIS = [
   {cat:'trans',n:'🚆', name:'Fort William station', lat:56.8206, lon:-5.1063, text:'West Highland Line till Glasgow, ca 3 h 45. Citylink-bussarna går från samma område.'}
 ];
 
-const PACK = {
-  'Löpare (per person)': ['Trailskor med grovt mönster (grepp på blöt sten)','Löparväst 8–12 l','Vind- och vattentät skaljacka med huva','Långa tights eller regnbyxor','Underställ/tunn fleece','Mössa, buff och tunna handskar','2 par ullstrumpor per dag','Vattenflaskor/softflasks (1–1,5 l)','Energi: bars, gel, nötter','Myggnät till huvudet (juni–aug)','Skavsårsplåster/tejp','Pannlampa (sen eftermiddag i september)'],
-  'Gemensamt i västen': ['Första förband','Visselpipa','Offline-karta/GPX i mobilen','Kompass + papperskarta (Harvey WHW)','Powerbank + kabel','Vindsäck/räddningsfilt','Vattenreningstabletter eller filter','Smidge (myggmedel)','Solkräm','Kontanter (£) för små kaféer','Lunchpaket från boendet'],
-  'Väskan (åker med transporten)': ['Torra kläder för kvällen','Lätta skor för kvällen','Extra löparkläder och skor','Tidningspapper till blöta skor','Tvättmedel (resetvätt)','Laddare och adapter (UK-kontakt typ G)','Necessär, rulle för vaderna','Dagens adresslapp på väskan'],
-  'Dokument & bokningar': ['Pass','Flygbiljetter','Tåg- och bussbiljetter','Bekräftelser för boendet','Bokning av bagagetransporten','Reseförsäkring och EU-kort (gäller ej i UK – kolla försäkringen)','Kort/Apple Pay (kort går nästan överallt)','Nödnummer i UK: 999 / 112']
-};
-
 const BUDGET = [
   ['Flyg t/r (ARN–GLA/EDI)', null, null, 9000, 16000, '2 250–4 000 kr per person, 1 byte, bagageregler varierar'],
   ['Tåg, buss &amp; flygbuss', 200, 350, null, null, 'Glasgow ↔ Tyndrum / Fort William och flygbuss'],
@@ -760,13 +701,6 @@ const BUDGET = [
   ['Boende (4–5 nätter)', 1200, 2350, null, null, 'Familjerum/stuga eller 2 rum; Kingshouse och Bridge of Orchy är dyrast'],
   ['Mat, lunchpaket &amp; fika', 400, 650, null, null, '£80–130/dag för fyra: pubmiddag, packed lunch, energi'],
   ['Buffert (tvätt, dusch, dricks)', 50, 120, null, null, 'Torkrum, tvätt, extra snacks, Ice Factor']
-];
-
-const RATINGS = [
-  ['Skottland – Högländerna', 9, 9, 9, 8.5, true],
-  ['Island – höglandet/Laugavegur', 10, 6.5, 6, 7.5],
-  ['Shetlandsöarna', 8.5, 4, 7, 6],
-  ['Irland – västkusten/Wicklow', 7.5, 7.5, 8.5, 4.5]
 ];
 
 const BG_MEDIA = ['bg/bild01.jpg','bg/bild02.jpg','bg/bild03.jpg','bg/bild04.jpg','bg/bild05.jpg','bg/bild06.jpg','bg/bild07.jpg','bg/bild08.jpg','bg/bild09.jpg'];
@@ -781,7 +715,7 @@ const CREDITS = [
   ['A rainbow over the West Highland Way','Dave Kelly','CC BY-SA 2.0','https://commons.wikimedia.org/wiki/File:A_rainbow_over_the_West_Highland_Way_-_geograph.org.uk_-_4206962.jpg'],
   ['Ben Nevis','HikingisKing','CC BY-SA 4.0','https://commons.wikimedia.org/wiki/File:20250715_Ben_Nevis_1.jpg']
 ];
-const WX = {lat:56.651, lon:-4.841, name:'Kingshouse'};
+
 
 /* ====== Hjälpare ====== */
 const store = {
@@ -1057,41 +991,6 @@ document.querySelectorAll('[data-key]').forEach(el=>{
 
 document.querySelectorAll('.edit-toggle').forEach(b=>b.addEventListener('click', ()=>{ EDIT.on = !EDIT.on; applyEdit(); }));
 applyEdit();
-
-/* ====== Betyg ====== */
-document.getElementById('ratingBody').innerHTML = RATINGS.map(r=>`<tr class="${r[5]?'win':''}"><td><strong>${esc(r[0])}</strong></td>${r.slice(1,5).map(v=>`<td><div class="bar"><i style="--v:${v*10}%"></i><b>${nf(v, v%1?1:0)}</b></div></td>`).join('')}</tr>`).join('');
-
-/* ====== Packlista ====== */
-(function(){
-  const grid = document.getElementById('packGrid'), st = store.get('pack', {});
-  let n = 0;
-  grid.innerHTML = Object.entries(PACK).map(([g, items])=>`<article class="card"><span class="cat">${esc(g)}</span>${items.map(it=>{ const id = 'p' + (n++); return `<label><input type="checkbox" data-id="${id}" ${st[id]?'checked':''}><span>${esc(it)}</span></label>`; }).join('')}</article>`).join('');
-  const boxes = [...grid.querySelectorAll('input')];
-  const upd = ()=>{ const c = boxes.filter(b=>b.checked).length; document.getElementById('packBar').style.width = (c/boxes.length*100) + '%'; document.getElementById('packTxt').textContent = `${c} / ${boxes.length}`; };
-  boxes.forEach(b=>b.addEventListener('change', ()=>{ st[b.dataset.id] = b.checked; store.set('pack', st); upd(); }));
-  document.getElementById('packReset').onclick = ()=>{ if(!confirm('Nollställa packlistan?')) return; boxes.forEach(b=>{ b.checked = false; st[b.dataset.id] = false; }); store.set('pack', st); upd(); };
-  upd();
-})();
-
-/* ====== Väder (Open-Meteo) ====== */
-(async function(){
-  const st = document.getElementById('wxStatus'), box = document.getElementById('wx');
-  const codes = {0:['☀️','Klart'],1:['🌤️','Mest klart'],2:['⛅','Halvklart'],3:['☁️','Mulet'],45:['🌫️','Dimma'],48:['🌫️','Rimfrost'],51:['🌦️','Duggregn'],53:['🌦️','Duggregn'],55:['🌦️','Duggregn'],61:['🌧️','Lätt regn'],63:['🌧️','Regn'],65:['🌧️','Kraftigt regn'],71:['🌨️','Lätt snö'],73:['🌨️','Snö'],75:['🌨️','Mycket snö'],77:['🌨️','Snökorn'],80:['🌦️','Skurar'],81:['🌧️','Skurar'],82:['⛈️','Kraftiga skurar'],85:['🌨️','Snöbyar'],86:['🌨️','Snöbyar'],95:['⛈️','Åska'],96:['⛈️','Åska'],99:['⛈️','Åska']};
-  try{
-    const url = `https://api.open-meteo.com/v1/forecast?latitude=${WX.lat}&longitude=${WX.lon}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max,wind_gusts_10m_max,sunrise,sunset&timezone=Europe%2FLondon&wind_speed_unit=ms`;
-    const r = await fetch(url); if(!r.ok) throw 0;
-    const d = (await r.json()).daily;
-    const tm = s => s.slice(11,16);
-    box.innerHTML = d.time.map((t,i)=>{
-      const day = new Date(t + 'T12:00:00').toLocaleDateString('sv-SE',{weekday:'short',day:'numeric',month:'numeric'});
-      const [ic, txt] = codes[d.weather_code[i]] || ['🌡️',''];
-      return `<div class="day"><div class="d">${day}</div><div class="i">${ic}</div><div class="c">${txt}</div>
-        <div class="t">${Math.round(d.temperature_2m_max[i])}° / ${Math.round(d.temperature_2m_min[i])}°</div>
-        <div class="s">💧 ${nf(d.precipitation_sum[i],1)} mm<br>💨 ${Math.round(d.wind_speed_10m_max[i])} (${Math.round(d.wind_gusts_10m_max[i])}) m/s<br>🌅 ${tm(d.sunrise[i])}–${tm(d.sunset[i])}</div></div>`;
-    }).join('');
-    st.textContent = `Källa: Open-Meteo för ${WX.name} (Rannoch Moor/Glen Coe) · vind i m/s med byvind inom parentes · lokal tid (UK) · hämtad ` + new Date().toLocaleTimeString('sv-SE',{hour:'2-digit',minute:'2-digit'});
-  }catch(e){ st.textContent = 'Kunde inte hämta prognosen just nu – använd länkarna nedan.'; }
-})();
 
 /* ====== Bildkrediter ====== */
 document.getElementById('credits').innerHTML = 'Bakgrundsbilder från Wikimedia Commons: ' + CREDITS.map(c=>`<a href="${c[3]}" target="_blank" rel="noopener">${esc(c[0])}</a> – ${esc(c[1])} (${esc(c[2])})`).join(' · ') + '. Kartor © OpenStreetMap-bidragsgivare, OpenTopoMap (CC-BY-SA).';
