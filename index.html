@@ -243,6 +243,20 @@
   .rate{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;font-size:.9rem;color:var(--ink-2)}
   .rate input{width:80px;font:700 .95rem Inter,sans-serif;padding:6px 8px;border:1px solid var(--line);border-radius:4px}
 
+  /* Jämförelsetabeller (alternativ, hemresa) */
+  .cmp{min-width:920px}
+  .cmp td:first-child{min-width:170px}
+  .cmp td:nth-child(2){white-space:nowrap}
+  .cmp td{font-size:.9rem}
+  .cmp tr.ours td{background:#fcf4f9}
+  .cmp tr.ours td:first-child{box-shadow:inset 4px 0 0 var(--accent)}
+  .cmp .pill{display:inline-block;margin-top:4px}
+  .cmp small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+  .hl{counter-reset:hl;list-style:none;padding:0;margin:0}
+  .hl li{counter-increment:hl;position:relative;padding:9px 0 9px 34px;border-bottom:1px solid var(--line);font-size:.94rem}
+  .hl li:last-child{border-bottom:0}
+  .hl li::before{content:counter(hl);position:absolute;left:0;top:9px;width:22px;height:22px;border-radius:50%;background:var(--accent);color:#fff;font-size:.72rem;font-weight:800;display:grid;place-items:center}
+
   /* Väder: klimat maj/september */
   .clim{border-top:4px solid var(--c)}
   .clim .cat{color:var(--c)}
@@ -294,6 +308,7 @@
     <nav>
       <ul class="menu" id="menu">
         <li><a href="#rutten">Rutten</a></li>
+        <li><a href="#alternativ">Alternativ</a></li>
         <li><a href="#etapper">Etapper</a></li>
         <li><a href="#boende">Boende &amp; mat</a></li>
         <li><a href="#resa">Resa</a></li>
@@ -363,6 +378,64 @@
       <div id="fullProf"></div>
     </div>
     <p class="fine">Ruttdata: West Highland Way i OpenStreetMap (© OpenStreetMap-bidragsgivare, ODbL). Höjder från Copernicus DEM via Open-Meteo, ca 90 m upplösning och lätt utjämnade. Siffrorna är planeringsvärden, och klockan visar ofta några procent mer.</p>
+  </div>
+</section>
+
+<!-- ================= VARFÖR & ALTERNATIV ================= -->
+<section class="block alt" id="alternativ">
+  <div class="wrap">
+    <div class="sec-head"><div><span class="label">Varför just den här biten?</span><h2>Rutten &amp; alternativen</h2></div><a class="more" href="#hemresa">Hemresa »</a></div>
+    <p class="lead">Vi ville ha 4–5 dagar med lätt packning, boende och mat varje kväll och så mycket vild natur som möjligt. Den norra halvan av West Highland Way uppfyller allt det. Nedan står vad vi får, vad vi avstår från och hur de andra lederna skiljer sig.</p>
+
+    <div class="grid g2">
+      <article class="card feature">
+        <span class="cat">Fördelar</span>
+        <h3>Därför Tyndrum → Fort William</h3>
+        <ul class="list">
+          <li><strong>Mest dramatik per km.</strong> Södra halvan går genom lågland, jordbruksmark och Loch Lomonds steniga och rotiga strand. Norr om Tyndrum blir det öppen fjällterräng hela vägen.</li>
+          <li><strong>Lagom för barnen.</strong> 10,6 → 19,5 → 14,1 → 24,6 km. Svårigheten ökar gradvis, och dag 4 är kort med eftermiddagen ledig.</li>
+          <li><strong>Lätt att springa.</strong> Mest gamla militärvägar av grus, och bara korta steniga partier.</li>
+          <li><strong>Allt finns redan.</strong> Hotell eller pub i varje etappmål och flera bolag som kör bagaget.</li>
+          <li><strong>Ingen bil behövs.</strong> Tåg i Tyndrum, Bridge of Orchy och Fort William, och buss längs A82 om någon behöver bryta.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <span class="cat">Höjdpunkter</span>
+        <h3>Det här kommer vi minnas</h3>
+        <ol class="hl">
+          <li><strong>Beinn Dòrain</strong>, den perfekta pyramiden ovanför järnvägen (dag 2).</li>
+          <li><strong>Loch Tulla och Rannoch Moor</strong>, 15 km väglös hed med sjöar och myr (dag 3).</li>
+          <li><strong>Buachaille Etive Mòr</strong>, Skottlands mest fotograferade berg, vid Kingshouse (dag 3).</li>
+          <li><strong>Devil's Staircase</strong> upp till ledens högsta punkt på 554 m, med utsikt över Glen Coe (dag 4).</li>
+          <li><strong>Lairigmor</strong>, en öde dal mellan bergen (dag 5).</li>
+          <li><strong>Målgång under Ben Nevis</strong>, Storbritanniens högsta berg, i Fort William (dag 5).</li>
+        </ol>
+        <p class="fine">Det vi avstår från: Loch Lomond och Glen Falloch. Med en extra dag kan vi starta i Crianlarich (+10 km) och få med Glen Falloch.</p>
+      </article>
+    </div>
+
+    <h3 class="sub-h">Andra leder med lätt packning – så skiljer de sig</h3>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th>Led</th><th>Längd</th><th>Underlag &amp; löpbarhet</th><th>Natur &amp; dramatik</th><th>Boende &amp; bagage</th><th>Logistik</th><th>För oss</th></tr></thead>
+        <tbody>
+          <tr class="ours"><td><strong>WHW norra halvan</strong><small>Tyndrum → Fort William</small><span class="pill acc">vårt val</span></td><td>69 km<small>4 dagar</small></td><td>Grusade militärvägar. Lätt att springa, med några steniga stigningar.</td><td>Hed, Glen Coe, pass och Ben Nevis. Mycket hög.</td><td>Gott om boende, men det fylls tidigt. Bagagetransport finns varje dag.</td><td>Tåg till start och från mål</td><td><span class="pill green">Bäst</span></td></tr>
+          <tr><td><strong>WHW hela</strong><small>Milngavie → Fort William</small></td><td>154 km<small>7–8 dagar</small></td><td>Blandat. Loch Lomond-stranden är stenig och långsam.</td><td>Hela skalan, från lågland till fjäll.</td><td>Mest utbud av alla leder.</td><td>Start i Glasgows förort</td><td><span class="pill yellow">För långt</span><small>Kräver ca 9–10 dagar totalt</small></td></tr>
+          <tr><td><strong>WHW södra halvan</strong><small>Milngavie → Tyndrum</small></td><td>85 km<small>4–5 dagar</small></td><td>Lätt i början, sedan rotigt och stenigt längs sjön.</td><td>Sjöar och skog. Vackert men grönare och mindre vilt.</td><td>Gott om boende.</td><td>Nära Glasgow</td><td><span class="pill yellow">Mindre wow</span></td></tr>
+          <tr><td><strong>Great Glen Way</strong><small>Fort William → Inverness</small></td><td>ca 125 km<small>5–6 dagar</small></td><td>Kanalstigar, skogsvägar och asfalt. Den lättaste att springa.</td><td>Loch Ness och skog. Utsikt men inga högfjäll.</td><td>Bra. Bagagetransport finns.</td><td>Flyg hem direkt från Inverness</td><td><span class="pill yellow">Lättare</span><small>Kan läggas till efter vår rutt</small></td></tr>
+          <tr><td><strong>Arran Coastal Way</strong><small>Runt Isle of Arran</small></td><td>ca 105 km<small>6–7 dagar</small></td><td>Kust och strand. Vissa partier är blockiga och långsamma, och en del går bara vid lågvatten.</td><td>"Skottland i miniatyr": hav, säl och berget Goatfell. Hög.</td><td>Bra. Bagagetransport via researrangörer.</td><td>Tåg och färja från Glasgow (ca 2 h). Slutar där den börjar.</td><td><span class="pill green">Närmast</span><small>Kust i stället för hed</small></td></tr>
+          <tr><td><strong>Rob Roy Way</strong><small>Drymen → Pitlochry</small></td><td>ca 125 km<small>6–7 dagar</small></td><td>Skogsvägar och stigar. Bra att springa.</td><td>Perthshires sjöar och skogar. Lugn.</td><td>Bra, med färre vandrare.</td><td>Tåg från Pitlochry</td><td><span class="pill">Mjukare</span></td></tr>
+          <tr><td><strong>Speyside Way</strong><small>Buckie → Aviemore/Newtonmore</small></td><td>ca 105–137 km<small>5–7 dagar</small></td><td>Gamla banvallar och flodstigar. Flackt och snabbt.</td><td>Floddal, whiskydestillerier och Cairngorms i slutet.</td><td>Bra.</td><td>Tåg från Aviemore</td><td><span class="pill">Mjukare</span></td></tr>
+          <tr><td><strong>Cateran Trail</strong><small>Rundslinga, Perthshire</small></td><td>ca 103 km<small>5 dagar</small></td><td>Stigar, gårdsvägar och några kullar.</td><td>Glens och gårdar. Trevligt men inte storslaget.</td><td>Begränsat, men bagagetransport finns.</td><td>Slutar där den börjar, men bil eller buss krävs</td><td><span class="pill">Mjukare</span></td></tr>
+          <tr><td><strong>Skye Trail</strong><small>Rubha Hunish → Broadford</small></td><td>ca 128 km<small>6–7 dagar</small></td><td>Omärkt, tekniskt, med myr och kustklippor.</td><td>Allra vildast.</td><td>Glest och ofta tält. Ingen fast bagagetransport.</td><td>Omständlig</td><td><span class="pill yellow">Fel upplägg</span><small>Bättre som bas med dagsturer</small></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g3" style="margin-top:24px">
+      <article class="card"><span class="cat">Om vi vill ha mer</span><h3>Bygg på norrut</h3><p>Fortsätt 2–3 dagar på Great Glen Way mot Fort Augustus och Loch Ness, och flyg sedan hem från Inverness. Då slipper ni åka tillbaka söderut.</p></article>
+      <article class="card"><span class="cat">Om vi vill ha kust</span><h3>Arran i stället</h3><p>Arran har lika mycket dramatik men hav i stället för hed. Leden är längre och har fler långsamma strandpartier, så den passar bättre att vandra än att springa.</p></article>
+      <article class="card"><span class="cat">Om vi vill ha det lugnare</span><h3>Rob Roy eller Speyside</h3><p>Här är det plattare, lättare att springa och färre vandrare, men naturen är mindre storslagen. Bra om barnen hellre vill springa långt än klättra.</p></article>
+    </div>
   </div>
 </section>
 
@@ -525,6 +598,19 @@
         <div class="more-links"><a href="https://www.google.com/search?q=West+Highland+Way+baggage+transfer" target="_blank" rel="noopener">Jämför bolag</a></div>
       </article>
     </div>
+    <h3 class="sub-h" id="hemresa">Hemresa från Fort William</h3>
+    <div class="tablewrap">
+      <table class="cmp">
+        <thead><tr><th>Alternativ</th><th>Restid till flygplats</th><th>Avgångar</th><th>Flyg hem från</th><th>Fördelar</th><th>Nackdelar</th></tr></thead>
+        <tbody>
+          <tr class="ours"><td><strong>1. Tåg till Glasgow</strong><small>West Highland Line</small><span class="pill acc">rekommenderas</span></td><td>ca 3 h 45 – 4 h till Queen Street, sedan flygbuss 500 (ca 25 min) till flygplatsen</td><td>Bara några per dag. Första går tidigt på morgonen.</td><td>Glasgow (GLA), eller Edinburgh (EDI) med ca 1 h extra</td><td>Enklast. Samma flygplats som vi landade på, så det går att boka tur och retur. Vacker resa.</td><td>Få avgångar, och samma väg tillbaka som vi kom</td></tr>
+          <tr><td><strong>2. Citylink-buss till Glasgow</strong><small>Linje 914–916</small></td><td>ca 3 h till Buchanan bus station, sedan flygbuss 500</td><td>Fler än tåget</td><td>Glasgow (GLA)</td><td>Något snabbare och fler avgångar. Bra reserv om tåget strular.</td><td>Mindre bekvämt och mindre vackert</td></tr>
+          <tr><td><strong>3. Buss till Inverness</strong><small>Citylink 919 längs Loch Ness</small></td><td>ca 2 h till Inverness, sedan buss eller taxi (ca 20 min) till flygplatsen</td><td>Flera per dag. KLM flyger till Amsterdam ca 2 gånger/dag.</td><td>Inverness (INV) via Amsterdam</td><td>Vi fortsätter framåt i stället för tillbaka. Vi ser Loch Ness. Kortaste vägen till flygplatsen.</td><td>Kräver "open jaw"-biljett (in till Glasgow, hem från Inverness), vilket kan bli dyrare. Bara ett flygbolag.</td></tr>
+          <tr><td><strong>4. Nattåg till London</strong><small>Caledonian Sleeper</small></td><td>Avgång kväll (ca 19:50), framme vid Euston ca 08:00</td><td>Inte varje kväll</td><td>London (LHR, LGW, STN …)</td><td>Ett äventyr i sig. Vi sover under resan och får en extra kväll i Fort William.</td><td>Dyrast. Det blir en dag i London innan vi flyger hem.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine">Tider och antal avgångar varierar mellan tidtabellsperioder och mellan vardag och söndag. Kontrollera hos <a href="https://www.scotrail.co.uk/train-times/fort-william-to-glasgow-central" target="_blank" rel="noopener">ScotRail</a>, <a href="https://www.citylink.co.uk" target="_blank" rel="noopener">Citylink</a>, <a href="https://www.klm.co.uk/en-gb/flights-from-inverness-to-amsterdam" target="_blank" rel="noopener">KLM</a> och <a href="https://www.sleeper.scot" target="_blank" rel="noopener">Caledonian Sleeper</a> innan ni bokar.</p>
     <div class="callout acc"><strong>Tips:</strong> Lägg till en sjätte natt i Fort William. Att springa 25 km på dag 5 och sedan sitta 3 h 45 på tåget till Glasgow inför ett morgonflyg är i tuffaste laget med barn. Med en extra natt blir målgången en fest i stället för en transportsträcka.</div>
   </div>
 </section>
