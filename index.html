@@ -172,7 +172,7 @@
   .dist li:last-child{border-bottom:0}
   .dist b{white-space:nowrap}
   .pin{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font:800 12px Inter,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-  .pin.bed{background:var(--ink)} .pin.food{background:#c27c0e} .pin.sight{background:var(--accent)} .pin.trans{background:#0b5fa5} .pin.film{background:#ffd166}
+  .pin.bed{background:var(--ink)} .pin.food{background:#c27c0e} .pin.sight{background:var(--accent)} .pin.trans{background:#0b5fa5} .pin.film{background:#ffd166} .pin.trip{background:#cfe3ff}
   .pin.sm{width:22px;height:22px;font-size:11px}
   .leaflet-popup-content{font:500 .86rem/1.45 Inter,sans-serif;margin:12px 14px}
   .leaflet-popup-content strong{font-size:.95rem}
@@ -800,8 +800,13 @@ const POIS = [
   {cat:'film', n:'🎬', stage:'d5', name:'Mamores (Am Bodach)', lat:56.74174, lon:-4.98335, where:'Dag 5 · bergen norr om leden, km 46–47', text:'Wallace vandrar längs en bergsstig sedan han dödat Mornay. Scenen filmades i Mamores. En källa pekar ut just toppen Am Bodach (1 032 m), men det är obekräftat.'},
   {cat:'film', n:'🎬', stage:'d5', name:'Ach-nan-Con, kyrkogården', lat:56.78626, lon:-5.05163, where:'Omväg · Glen Nevis, ca 1 km fågelvägen från leden', text:"Cameronklanens gamla begravningsplats, där begravningsscenerna spelades in. Öppningens ryttare filmades vid Soldiers' Pool i älven strax intill. Ligger på älvens östra sida. Det är en riktig gravplats, så visa hänsyn."},
   {cat:'film', n:'🎬', stage:'d5', name:'Filmbyn Lanark', lat:56.78856, lon:-5.05698, where:'Omväg · Glen Nevis, vid vägen genom dalen', text:'Här byggdes Wallaces hemby, med den engelska garnisonens fort på den lilla kullen. Allt revs efter inspelningen, så i dag ser man bara platsen.'},
-  {cat:'film', n:'🎬', stage:'d5', name:'Braveheart Car Park', lat:56.81614, lon:-5.07928, where:'Dag 5 · ca 100 m från leden, km 66', text:'Parkeringen anlades för filminspelningen och finns kvar. Bra fotostopp knappt 3 km före mål.'}
+  {cat:'film', n:'🎬', stage:'d5', name:'Braveheart Car Park', lat:56.81614, lon:-5.07928, where:'Dag 5 · ca 100 m från leden, km 66', text:'Parkeringen anlades för filminspelningen och finns kvar. Bra fotostopp knappt 3 km före mål.'},
+  // cat 'trip': utflykter utanför rutten; trip = knappen som visar platsen
+  {cat:'trip', n:'🚂', trip:'glenfinnan', name:'Glenfinnan-viadukten', lat:56.87583, lon:-5.42918, where:'Utflykt · halvdag från Fort William', text:'Hogwartsexpressens bro i Harry Potter-filmerna. Tåget från Fort William tar drygt 30 min men går bara några gånger per dag. Gå aldrig upp på spåret.'},
+  {cat:'trip', n:'🎬', trip:'edinburgh', name:'Cockburn Street', lat:55.95081, lon:-3.19130, where:'Edinburgh · Old Town', text:'Avengers: Infinity War. Här gömmer sig Scarlet Witch och Vision och ser nyheterna om attacken i New York.'},
+  {cat:'trip', n:'🎬', trip:'edinburgh', name:'Waverley Station', lat:55.95190, lon:-3.19042, where:'Edinburgh · centralstationen', text:'Avengers: Infinity War. Scarlet Witch och Vision överfalls av Thanos hantlangare nära plattform 2, innan Captain America, Black Widow och Falcon kommer till undsättning.'}
 ];
+const TRIPS = [['glenfinnan','🚂','Glenfinnan','Harry Potter'], ['edinburgh','🎬','Edinburgh','Avengers']];
 
 const BUDGET = [
   ['Flyg t/r (ARN–GLA/EDI)', null, null, 9000, 16000, '2 250–4 000 kr per person, 1 byte, bagageregler varierar'],
@@ -989,15 +994,21 @@ let hoverAt = ()=>{};
     legend.appendChild(b);
   });
   const cats = document.createElement('div'); cats.className = 'cats';
-  cats.innerHTML = '<span><span class="pin bed sm">1</span>Natt</span><span><span class="pin food sm">☕</span>Mat</span><span><span class="pin sight sm">▲</span>Utsikt</span><span><span class="pin trans sm">🚆</span>Tåg</span><span><span class="pin film sm">🎬</span>Braveheart</span>';
+  cats.innerHTML = '<span><span class="pin bed sm">1</span>Natt</span><span><span class="pin food sm">☕</span>Mat</span><span><span class="pin sight sm">▲</span>Utsikt</span><span><span class="pin trans sm">🚆</span>Tåg</span><span><span class="pin film sm">🎬</span>Braveheart</span><span><span class="pin trip sm">🎬</span>Filmutflykt</span>';
   legend.appendChild(cats);
+  const th = document.createElement('h4'); th.textContent = 'Utflykter – visa på kartan'; th.style.marginTop = '8px'; legend.appendChild(th);
+  TRIPS.forEach(([key, icon, place, film])=>{
+    const b = document.createElement('button'); b.type = 'button'; b.dataset.trip = key; b.style.setProperty('--c', '#0b5fa5');
+    b.innerHTML = `${icon} ${place} <span>${film}</span>`;
+    legend.appendChild(b);
+  });
   document.getElementById('distList').innerHTML = POIS.filter(p=>p.km!==undefined && (p.cat==='bed' || p.cat==='sight')).sort((a,b)=>a.km-b.km)
     .map(p=>`<li><span>${esc(p.name)}</span><b>${nf(p.km,1)} km</b></li>`).join('');
 
   document.getElementById('filmList').innerHTML = POIS.filter(p=>p.cat==='film')
     .map(p=>`<li><span class="pin film sm">${p.n}</span><div><b>${esc(p.name)}</b><small>${esc(p.where)}</small>${p.text}</div></li>`).join('');
 
-  let map = null; const lines = {}; let dot = null;
+  let map = null, picked = false; const lines = {}; let dot = null;
   function init(){
     if(map || !window.L) return;
     map = L.map(el, {scrollWheelZoom:false, keyboard:false, dragging:!L.Browser.mobile, tapHold:false});
@@ -1012,7 +1023,7 @@ let hoverAt = ()=>{};
       const ll = p.km !== undefined ? atKm(p.km) : [p.lat, p.lon];
       const sz = p.cat === 'bed' ? 26 : 22;
       const gm = `https://www.google.com/maps/search/?api=1&query=${ll[0].toFixed(5)},${ll[1].toFixed(5)}`;
-      const catName = {bed:'Natt & boende', food:'Mat & fika', sight:'Utsikt & sevärt', trans:'Transport', film:'Braveheart'}[p.cat];
+      const catName = {bed:'Natt & boende', food:'Mat & fika', sight:'Utsikt & sevärt', trans:'Transport', film:'Braveheart', trip:'Filmutflykt'}[p.cat];
       L.marker(ll, {icon:L.divIcon({className:'', html:`<div class="pin ${p.cat}${p.cat==='bed'?'':' sm'}">${p.n}</div>`, iconSize:[sz,sz], iconAnchor:[sz/2,sz/2]}), zIndexOffset: p.cat==='bed'?500:0}).addTo(map)
         .bindPopup(`<span class="pc">${catName}${p.km!==undefined?' · km '+nf(p.km,1):''}</span><strong>${esc(p.name)}</strong><br>${p.where?`<em>${esc(p.where)}</em><br>`:''}${p.text}<br><a href="${gm}" target="_blank" rel="noopener">Google Maps »</a>`)
         .bindTooltip(p.name, {direction:'right', offset:[sz/2,0], permanent: p.cat==='bed'});
@@ -1020,16 +1031,25 @@ let hoverAt = ()=>{};
     dot = L.marker(LINE[0].slice(0,2), {icon:L.divIcon({className:'', html:'<div class="hover-dot"></div>', iconSize:[14,14], iconAnchor:[7,7]}), interactive:false, zIndexOffset:1000});
     const all = L.latLngBounds(LINE.map(p=>[p[0],p[1]]));
     map.fitBounds(all.pad(0.04));
-    setTimeout(()=>{ map.invalidateSize(); map.fitBounds(all.pad(0.04)); }, 150);
+    setTimeout(()=>{ map.invalidateSize(); if(!picked) map.fitBounds(all.pad(0.04)); }, 150);
   }
   function focus(key){
-    init(); if(!map) return;
-    legend.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.s===key));
+    init(); if(!map) return; picked = true;
+    legend.querySelectorAll('button').forEach(b=>b.classList.toggle('active', !!key && b.dataset.s===key));
     ROUTE.stages.forEach(s=>{ lines[s.key].setStyle({opacity: !key || s.key===key ? .9 : .25, weight: s.key===key ? 7 : 5}); });
     if(key){ lines[key].bringToFront(); map.fitBounds(lines[key].getBounds().pad(0.15)); }
     else map.fitBounds(L.latLngBounds(LINE.map(p=>[p[0],p[1]])).pad(0.04));
   }
-  legend.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>focus(b.classList.contains('active') ? null : b.dataset.s)));
+  function showTrip(key){
+    focus(null); if(!map) return;
+    legend.querySelectorAll('button').forEach(b=>b.classList.toggle('active', b.dataset.trip===key));
+    map.closePopup();
+    map.fitBounds(L.latLngBounds(POIS.filter(p=>p.trip===key).map(p=>[p.lat, p.lon])).pad(0.5), {maxZoom: key==='edinburgh' ? 16 : 14, animate:false});
+  }
+  legend.querySelectorAll('button').forEach(b=>b.addEventListener('click', ()=>{
+    const on = b.classList.contains('active');
+    if(b.dataset.trip && !on) showTrip(b.dataset.trip); else focus(on ? null : b.dataset.s);
+  }));
   hoverAt = km => { if(!map || !dot) return; if(km === null){ dot.remove(); return; } dot.setLatLng(atKm(km)); if(!map.hasLayer(dot)) dot.addTo(map); };
   new IntersectionObserver((es, o)=>{ if(es.some(e=>e.isIntersecting)){ init(); o.disconnect(); } }, {rootMargin:'300px'}).observe(el);
   setTimeout(()=>{ const r = el.getBoundingClientRect(); if(r.top < innerHeight + 300) init(); }, 800);
