@@ -172,12 +172,19 @@
   .dist li:last-child{border-bottom:0}
   .dist b{white-space:nowrap}
   .pin{display:flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;color:#fff;font:800 12px Inter,sans-serif;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.35)}
-  .pin.bed{background:var(--ink)} .pin.food{background:#c27c0e} .pin.sight{background:var(--accent)} .pin.trans{background:#0b5fa5}
+  .pin.bed{background:var(--ink)} .pin.food{background:#c27c0e} .pin.sight{background:var(--accent)} .pin.trans{background:#0b5fa5} .pin.film{background:#ffd166}
   .pin.sm{width:22px;height:22px;font-size:11px}
   .leaflet-popup-content{font:500 .86rem/1.45 Inter,sans-serif;margin:12px 14px}
   .leaflet-popup-content strong{font-size:.95rem}
   .leaflet-popup-content .pc{display:block;font-size:.64rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
   .hover-dot{width:14px;height:14px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.4)}
+
+  /* Braveheart */
+  .film-list{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 28px}
+  .film-list li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);font-size:.92rem;color:var(--ink-2)}
+  .film-list .pin{flex:none;margin-top:2px}
+  .film-list b{color:var(--ink)}
+  .film-list small{display:block;color:var(--muted);font-size:.78rem;font-weight:700}
 
   /* Höjdprofil */
   .prof-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px 14px 8px;margin-top:16px;position:relative}
@@ -377,6 +384,13 @@
       <h4>Höjdprofil – hela sträckan</h4>
       <div id="fullProf"></div>
     </div>
+
+    <h3 class="sub-h" id="braveheart">Braveheart längs leden</h3>
+    <article class="card">
+      <p>Stora delar av <em>Braveheart</em> (1995) spelades in på Irland, men byn och flera av bergsscenerna filmades här, längs dag 4 och 5. Platserna är märkta 🎬 på kartan.</p>
+      <ul class="film-list" id="filmList"></ul>
+      <p class="fine"><strong>Omväg för fansen:</strong> filmbyn och kyrkogården ligger inne i Glen Nevis, drygt 3 km fågelvägen från Braveheart Car Park. Ta dem hellre som en egen tur från Fort William än i slutet av dag 5. Källor: <a href="https://www.highlifehighland.com/bennevis/tv-and-film/" target="_blank" rel="noopener">Ben Nevis Visitor Centre</a>, <a href="https://ben-nevis.com/walks/glen-nevis-forest-riverside-walk/glen-nevis-forest-riverside-walk.php" target="_blank" rel="noopener">ben-nevis.com</a>, <a href="https://www.movie-locations.com/movies/b/Braveheart.php" target="_blank" rel="noopener">movie-locations.com</a>, <a href="https://www.imdb.com/title/tt0112573/locations" target="_blank" rel="noopener">IMDb</a> och <a href="https://almostginger.com/braveheart-filming-locations/" target="_blank" rel="noopener">almostginger.com</a>. Lägen från OpenStreetMap.</p>
+    </article>
     <p class="fine">Ruttdata: West Highland Way i OpenStreetMap (© OpenStreetMap-bidragsgivare, ODbL). Höjder från Copernicus DEM via Open-Meteo, ca 90 m upplösning och lätt utjämnade. Siffrorna är planeringsvärden, och klockan visar ofta några procent mer.</p>
   </div>
 </section>
@@ -747,6 +761,7 @@ const STAGE_INFO = {
         ['Höjdpunkter','Utsikten bakåt från toppen mot Buachaille Etive Mòr och Aonach Eagach-kammen. Mamores och Blackwater-dammen syns framåt.'],
         ['Underlag','Brant och stenigt uppför, så gå i den backen. Utför följer en lång, stenig grusväg (ca 600 hm ner) som är tuff för knän och fotleder. Ta det lugnt med barnen.'],
         ['Eftermiddag','Kort dag, så ni är framme tidigt. <strong>Ice Factor</strong> i Kinlochleven har inomhusklättring och kafé. Grey Mare\'s Tail-fallet ligger en kort promenad från byn.'],
+        ['Braveheart','🎬 Kammen <strong>Aonach Eagach</strong>, som ni ser från toppen av Devil\'s Staircase, är enligt IMDb med i filmens inledning.'],
         ['Mat','Lunchpaket från Kingshouse. Kinlochleven har Co-op, pubar och kafé.'],
         ['Plan B','Från Altnafeadh (A82) går det att ta taxi, och från Kinlochleven går buss 44 till Fort William.']],
        marks:[]},
@@ -756,6 +771,7 @@ const STAGE_INFO = {
         ['Rutt','En brant stigning genom björkskog upp ur Kinlochleven (ca 250 hm), sedan den långa, öppna dalen <strong>Lairigmor</strong> förbi ruinerna av gamla stenhus. Efter Lundavra går leden genom skog längs Ben Nevis sluttningar och ner i Glen Nevis till målet i Fort William.'],
         ['Höjdpunkter','Ensamheten i Lairigmor och de första glimtarna av <strong>Ben Nevis</strong>, Storbritanniens högsta berg. Målskylten (och statyn av den ömfotade vandraren) på Gordon Square.'],
         ['Underlag','Grov militärväg med stenar i Lairigmor, sedan skogsväg och stig. Det mesta går att springa, men det är 24,6 km lång. Ta det som en heldag.'],
+        ['Braveheart','🎬 Vyn bakåt över <strong>Loch Leven</strong>, bergen i <strong>Mamores</strong> och, knappt 3 km före mål, <strong>Braveheart Car Park</strong>. Filmbyn och kyrkogården i Glen Nevis är en omväg. <a href="#braveheart">Alla platser »</a>'],
         ['Mat','Inget på vägen förrän i Fort William. Packa dubbel energi. Bäckar finns.'],
         ['Hem samma dag?','Det går (tåg 3 h 45 till Glasgow), men det är tufft. Vi rekommenderar en natt i Fort William och resa hem dag 6.'],
         ['Plan B','Ingen väg mellan Kinlochleven och Lundavra (ca 16 km). Bestäm er tidigt. Annars kan ni ta buss 44 direkt till Fort William och springa en kortare tur i Glen Nevis.']],
@@ -763,6 +779,7 @@ const STAGE_INFO = {
 };
 
 // Platser på kartan. km = läge längs leden (placeras automatiskt på linjen), annars lat/lon (ungefärligt)
+// cat 'film': stage = etapp vars karta också visar platsen, where = läge i förhållande till leden
 const POIS = [
   {cat:'bed',  n:'1', name:'Tyndrum', km:0, text:'Natt 1. Start. Tåg (Upper/Lower Tyndrum), Citylink-buss, butik, Real Food Café och Green Welly Stop.'},
   {cat:'bed',  n:'2', name:'Bridge of Orchy', km:10.61, text:'Natt 2. Hotell med pub, bunkhouse i stationshuset, tåg och buss.'},
@@ -777,7 +794,13 @@ const POIS = [
   {cat:'sight',n:'▲', name:'Altnafeadh', km:34.51, text:"Foten av Devil's Staircase. Klassisk fotovy mot Buachaille Etive Mòr. Väg A82 (taxi)."},
   {cat:'sight',n:'▲', name:"Devil's Staircase – toppen", km:35.93, text:'Ledens högsta punkt, ca 550 m. Utsikt bakåt mot Glen Coe och framåt mot Mamores.'},
   {cat:'sight',n:'▲', name:'Lairigmor-ruinerna', km:50.6, text:'Ruinerna Tigh-na-sleubhaich i den öde dalen Lairigmor.'},
-  {cat:'trans',n:'🚆', name:'Fort William station', lat:56.8206, lon:-5.1063, text:'West Highland Line till Glasgow, ca 3 h 45. Citylink-bussarna går från samma område.'}
+  {cat:'trans',n:'🚆', name:'Fort William station', lat:56.8206, lon:-5.1063, text:'West Highland Line till Glasgow, ca 3 h 45. Citylink-bussarna går från samma område.'},
+  {cat:'film', n:'🎬', stage:'d4', name:'Aonach Eagach', lat:56.67974, lon:-5.01318, where:"Dag 4 · syns från Devil's Staircase, km 36", text:'Bergskammen norr om Glen Coe. Enligt IMDb är den med i filmens inledning. Se den från leden: själva kammen är klättring.'},
+  {cat:'film', n:'🎬', stage:'d5', name:'Loch Leven', lat:56.70876, lon:-5.00573, where:'Dag 5 · vy bakåt i stigningen från Kinlochleven, km 45–46', text:'Havsviken syns från luften i en av filmens första bilder. Markören visar en parkering vid stranden, inte exakt kameraläge.'},
+  {cat:'film', n:'🎬', stage:'d5', name:'Mamores (Am Bodach)', lat:56.74174, lon:-4.98335, where:'Dag 5 · bergen norr om leden, km 46–47', text:'Wallace vandrar längs en bergsstig sedan han dödat Mornay. Scenen filmades i Mamores. En källa pekar ut just toppen Am Bodach (1 032 m), men det är obekräftat.'},
+  {cat:'film', n:'🎬', stage:'d5', name:'Ach-nan-Con, kyrkogården', lat:56.78626, lon:-5.05163, where:'Omväg · Glen Nevis, ca 1 km fågelvägen från leden', text:"Cameronklanens gamla begravningsplats, där begravningsscenerna spelades in. Öppningens ryttare filmades vid Soldiers' Pool i älven strax intill. Ligger på älvens östra sida. Det är en riktig gravplats, så visa hänsyn."},
+  {cat:'film', n:'🎬', stage:'d5', name:'Filmbyn Lanark', lat:56.78856, lon:-5.05698, where:'Omväg · Glen Nevis, vid vägen genom dalen', text:'Här byggdes Wallaces hemby, med den engelska garnisonens fort på den lilla kullen. Allt revs efter inspelningen, så i dag ser man bara platsen.'},
+  {cat:'film', n:'🎬', stage:'d5', name:'Braveheart Car Park', lat:56.81614, lon:-5.07928, where:'Dag 5 · ca 100 m från leden, km 66', text:'Parkeringen anlades för filminspelningen och finns kvar. Bra fotostopp knappt 3 km före mål.'}
 ];
 
 const BUDGET = [
@@ -941,7 +964,13 @@ function profileSVG(box, pts, opt){
         const pin = (cls, txt) => L.divIcon({className:'', html:`<div class="pin ${cls}">${txt}</div>`, iconSize:[26,26], iconAnchor:[13,13]});
         L.marker(s.line[0], {icon:pin('trans','S')}).addTo(map).bindTooltip(info.from, {permanent:true, direction:'right', offset:[12,0]});
         L.marker(s.line[s.line.length-1], {icon:pin('bed', info.day)}).addTo(map).bindTooltip(info.to, {permanent:true, direction:'right', offset:[12,0]});
-        map.fitBounds(ln.getBounds().pad(0.12));
+        const bounds = ln.getBounds();
+        POIS.filter(p=>p.cat==='film' && p.stage===key).forEach(p=>{
+          bounds.extend([p.lat, p.lon]);
+          L.marker([p.lat, p.lon], {icon:L.divIcon({className:'', html:`<div class="pin film sm">${p.n}</div>`, iconSize:[22,22], iconAnchor:[11,11]})}).addTo(map)
+            .bindPopup(`<span class="pc">Braveheart</span><strong>${esc(p.name)}</strong><br>${p.text}`).bindTooltip(p.name, {direction:'right', offset:[11,0]});
+        });
+        map.fitBounds(bounds.pad(0.12));
         made[key] = map;
       } else made[key] = true;
     } else if(made[key].invalidateSize) setTimeout(()=>made[key].invalidateSize(), 50);
@@ -960,10 +989,13 @@ let hoverAt = ()=>{};
     legend.appendChild(b);
   });
   const cats = document.createElement('div'); cats.className = 'cats';
-  cats.innerHTML = '<span><span class="pin bed sm">1</span>Natt</span><span><span class="pin food sm">☕</span>Mat</span><span><span class="pin sight sm">▲</span>Utsikt</span><span><span class="pin trans sm">🚆</span>Tåg</span>';
+  cats.innerHTML = '<span><span class="pin bed sm">1</span>Natt</span><span><span class="pin food sm">☕</span>Mat</span><span><span class="pin sight sm">▲</span>Utsikt</span><span><span class="pin trans sm">🚆</span>Tåg</span><span><span class="pin film sm">🎬</span>Braveheart</span>';
   legend.appendChild(cats);
   document.getElementById('distList').innerHTML = POIS.filter(p=>p.km!==undefined && (p.cat==='bed' || p.cat==='sight')).sort((a,b)=>a.km-b.km)
     .map(p=>`<li><span>${esc(p.name)}</span><b>${nf(p.km,1)} km</b></li>`).join('');
+
+  document.getElementById('filmList').innerHTML = POIS.filter(p=>p.cat==='film')
+    .map(p=>`<li><span class="pin film sm">${p.n}</span><div><b>${esc(p.name)}</b><small>${esc(p.where)}</small>${p.text}</div></li>`).join('');
 
   let map = null; const lines = {}; let dot = null;
   function init(){
@@ -980,9 +1012,9 @@ let hoverAt = ()=>{};
       const ll = p.km !== undefined ? atKm(p.km) : [p.lat, p.lon];
       const sz = p.cat === 'bed' ? 26 : 22;
       const gm = `https://www.google.com/maps/search/?api=1&query=${ll[0].toFixed(5)},${ll[1].toFixed(5)}`;
-      const catName = {bed:'Natt & boende', food:'Mat & fika', sight:'Utsikt & sevärt', trans:'Transport'}[p.cat];
+      const catName = {bed:'Natt & boende', food:'Mat & fika', sight:'Utsikt & sevärt', trans:'Transport', film:'Braveheart'}[p.cat];
       L.marker(ll, {icon:L.divIcon({className:'', html:`<div class="pin ${p.cat}${p.cat==='bed'?'':' sm'}">${p.n}</div>`, iconSize:[sz,sz], iconAnchor:[sz/2,sz/2]}), zIndexOffset: p.cat==='bed'?500:0}).addTo(map)
-        .bindPopup(`<span class="pc">${catName}${p.km!==undefined?' · km '+nf(p.km,1):''}</span><strong>${esc(p.name)}</strong><br>${p.text}<br><a href="${gm}" target="_blank" rel="noopener">Google Maps »</a>`)
+        .bindPopup(`<span class="pc">${catName}${p.km!==undefined?' · km '+nf(p.km,1):''}</span><strong>${esc(p.name)}</strong><br>${p.where?`<em>${esc(p.where)}</em><br>`:''}${p.text}<br><a href="${gm}" target="_blank" rel="noopener">Google Maps »</a>`)
         .bindTooltip(p.name, {direction:'right', offset:[sz/2,0], permanent: p.cat==='bed'});
     });
     dot = L.marker(LINE[0].slice(0,2), {icon:L.divIcon({className:'', html:'<div class="hover-dot"></div>', iconSize:[14,14], iconAnchor:[7,7]}), interactive:false, zIndexOffset:1000});
